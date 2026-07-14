@@ -1,3 +1,4 @@
+name: "mean-terraform"
 services:
   mongo:
     image: mongo:latest
@@ -9,4 +10,3 @@ services:
       - "27017:27017"
     volumes:
       - .docker/data/db:/data/db
-    restart: always
