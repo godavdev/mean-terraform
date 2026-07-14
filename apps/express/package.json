@@ -1,0 +1,22 @@
+{
+  "name": "express",
+  "module": "index.ts",
+  "type": "module",
+  "private": true,
+  "devDependencies": {
+    "@types/bun": "latest",
+    "@types/cors": "^2.8.19",
+    "@types/express": "^5.0.6",
+    "prisma": "^7.8.0"
+  },
+  "peerDependencies": {
+    "typescript": "^5"
+  },
+  "dependencies": {
+    "@orpc/server": "^1.14.8",
+    "@prisma/client": "^7.8.0",
+    "@repo/contracts": "*",
+    "cors": "^2.8.6",
+    "express": "^5.2.1"
+  }
+}
