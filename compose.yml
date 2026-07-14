@@ -9,7 +9,9 @@ services:
     volumes:
       - .docker/data/db:/data/db
     healthcheck:
-      test: mongosh --quiet --eval "try { rs.status().ok } catch(e) { rs.initiate({_id:'rs0', members:[{_id:0, host:'localhost:27017'}]}) }"
+      test: mongosh --quiet --eval "try { rs.status().ok } catch(e) { rs.initiate({_id:'rs0', members:[{_id:0, host:'mongo:27017'}]}) }"
+      # The host must be 'mongo' (service name) so Prisma from the express container
+      # can resolve the replica set member to the correct container.
       interval: 5s
       retries: 30
       start_period: 10s
@@ -21,6 +23,20 @@ services:
     container_name: express
     ports:
       - "3000:3000"
+    environment:
+      DATABASE_URL: "mongodb://mongo:27017/mean-terraform?replicaSet=rs0&readPreference=primary&ssl=false"
     depends_on:
       mongo:
         condition: service_healthy
+
+  angular:
+    build:
+      context: .
+      dockerfile: apps/angular/Dockerfile
+    container_name: angular
+    ports:
+      - "80:80"
+    environment:
+      - API_URL=http://localhost:3000/rpc
+    depends_on:
+      - express

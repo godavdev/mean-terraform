@@ -7,7 +7,7 @@ COPY package.json bun.lock ./
 COPY packages/contracts/package.json packages/contracts/
 COPY apps/express/package.json apps/express/
 
-RUN bun install --frozen-lockfile
+RUN bun install
 
 COPY packages/contracts/ packages/contracts/
 COPY apps/express/ apps/express/
