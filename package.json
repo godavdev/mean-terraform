@@ -21,8 +21,8 @@
   },
   "devEngines": {
     "packageManager": {
-      "name": "npm",
-      "version": "11.11.1"
+      "name": "bun",
+      "version": "1.3.9"
     }
   }
 }

@@ -2,11 +2,19 @@ name: "mean-terraform"
 services:
   mongo:
     image: mongo:latest
-    container_name: mongodb
+    container_name: mongo
     environment:
-      MONGO_INITDB_ROOT_USERNAME: root
-      MONGO_INITDB_ROOT_PASSWORD: example
+      MONGO_INITDB_ROOT_USERNAME: admin
+      MONGO_INITDB_ROOT_PASSWORD: password
     ports:
       - "27017:27017"
     volumes:
       - .docker/data/db:/data/db
+
+  express:
+    build:
+      context: .
+      dockerfile: apps/express/Dockerfile
+    container_name: express
+    ports:
+      - "3000:3000"
