@@ -36,7 +36,5 @@ services:
     container_name: angular
     ports:
       - "80:80"
-    environment:
-      - API_URL=http://localhost:3000/rpc
     depends_on:
       - express

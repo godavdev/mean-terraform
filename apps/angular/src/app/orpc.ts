@@ -1,16 +1,10 @@
-import { InjectionToken, type Provider } from "@angular/core";
+import { InjectionToken, isDevMode, type Provider } from "@angular/core";
 import { createORPCClient, onError } from "@orpc/client";
 import { RPCLink } from "@orpc/client/fetch";
 import type { ContractRouterClient } from "@orpc/contract";
 import type { contract } from "@repo/contracts";
 
-declare global {
-  interface Window {
-    __RPC_URL__?: string;
-  }
-}
-
-const rpcUrl = window.__RPC_URL__ ?? "http://localhost:3000/rpc";
+const rpcUrl = isDevMode() ? "http://localhost:3000/rpc" : "/rpc";
 
 const link = new RPCLink({
   interceptors: [
